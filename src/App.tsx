@@ -13,6 +13,7 @@ import ResetPassword from "./pages/ResetPassword";
 import VerifyEmail from "./pages/VerifyEmail";
 import AppDownload from "./pages/AppDownload";
 import AskAI from "./pages/AskAI";
+import { Snowfall } from "react-snowfall/lib/Snowfall";
 
 
 function AppRoutes() {
@@ -25,7 +26,23 @@ function AppRoutes() {
   const isMobile = useIsMobile();
 
   return (
-    <>
+    <>{(new Date().getMonth() === 10 ||
+      new Date().getMonth() === 11 ||
+      new Date().getMonth() === 0) && (
+        <Snowfall
+          color="#ffffff"
+          snowflakeCount={isMobile ? 40 : 100}
+          speed={[0.5, 1.5]}
+          radius={[0.5, 3]}
+          wind={[-0.5, 1]}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            pointerEvents: "none",
+          }}
+        />
+      )}
       {!isAuthPage && !isResetPasswordPage && !isVerifyEmailPage && !isAppDownloadPage && <Navbar />}
       <div className={!isAuthPage && !isMobile && !isResetPasswordPage && !isVerifyEmailPage && !isAppDownloadPage && !isAskAIPage ? "pt-16" : ""}>
         <Routes>
@@ -49,8 +66,8 @@ function AppRoutes() {
 
 export default function App() {
   return (
-      <RouterGuard>
-        <AppRoutes />
-      </RouterGuard>
+    <RouterGuard>
+      <AppRoutes />
+    </RouterGuard>
   );
 }
